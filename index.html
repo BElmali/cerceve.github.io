@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070d16" />
+    <meta name="description" content="ÇERÇEVE: Tek Parmak Algı Koşusu — duvarın bir şeridi kâğıt gibi kırılır, kırmızı gölgeler zararsızdır. Tek parmakla oynanan hibrit-casual koşu." />
+    <title>ÇERÇEVE — Tek Parmak Algı Koşusu</title>
+    <script type="module" crossorigin src="./assets/index-DNidBSKu.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/phaser-DXXWZowi.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-4xihPlCJ.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="game" aria-hidden="true"></div>
+      <div id="lensFx" aria-hidden="true">
+        <div class="lens-scan"></div>
+        <div class="lens-grid"></div>
+        <span class="lens-corner tl"></span>
+        <span class="lens-corner tr"></span>
+        <span class="lens-corner bl"></span>
+        <span class="lens-corner br"></span>
+        <div class="lens-tag">ÇERÇEVE</div>
+      </div>
+
+      <!-- ================= HUD ================= -->
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="hud-left">
+            <div class="mode-tag" id="hudMode">AŞAMA</div>
+            <div class="score-row">
+              <span id="hudScore">0</span>
+              <span class="mult" id="hudMult">×1</span>
+            </div>
+            <div class="streak" id="hudStreak">SERİ 0</div>
+          </div>
+          <div class="hud-center">
+            <div class="progress">
+              <div class="progress-fill" id="hudProgress"></div>
+              <span id="hudTime">40.0</span>
+            </div>
+          </div>
+          <div class="hud-right">
+            <div class="hearts" id="hudHearts"><i></i><i></i><i></i></div>
+            <div class="hud-btns">
+              <button data-act="sound" id="hudSound" title="Ses aç/kapat">SES</button>
+              <button data-act="fullscreen" title="Tam ekran">⛶</button>
+              <button data-act="pause" title="Duraklat (P)">II</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-badge hidden" id="hudFlow">ÇİFT ZIPLAMA AÇIK</div>
+
+        <div class="hud-bottom">
+          <div class="dikkat">
+            <span>DİKKAT</span>
+            <div class="bar"><div id="hudFuel"></div></div>
+          </div>
+          <div class="touch-btns">
+            <button data-act="spendall" id="btnSpendAll" class="small">TÜMÜNÜ HARCA</button>
+            <button data-act="shadow" class="small" id="btnShadow">GÖLGE 150P</button>
+            <button data-act="lens" id="btnLens" class="hold">ÇERÇEVE</button>
+            <button data-act="jump" id="btnJump" class="primary">ZIPLA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MENU ================= -->
+      <div id="menu" class="screen">
+        <div class="brand">
+          <div class="eyebrow">TEK PARMAK ALGI KOŞUSU</div>
+          <h1>ÇERÇEVE</h1>
+          <p class="tagline">Duvarın bir şeridi kâğıt gibi kırılır.<br />Kırmızı gölgeler zararsızdır.</p>
+        </div>
+
+        <div class="menu-main">
+          <button id="btnStage" class="big">
+            <b>AŞAMA MODU</b>
+            <span>40 saniyelik algı parkuru</span>
+          </button>
+          <button id="btnEndless" class="big">
+            <b>SONSUZ KOŞU</b>
+            <span>Rekor kır, hız artar</span>
+          </button>
+          <button id="btnDaily" class="big accent">
+            <b>GÜNLÜK MÜCADELE</b>
+            <span id="dailyHint">60 sn • günde 1 kez ◆</span>
+          </button>
+        </div>
+
+        <div class="menu-side">
+          <div class="coin-chip">◆ <span id="menuCoins">0</span></div>
+          <div class="menu-icons">
+            <button id="btnShop">MAĞAZA</button>
+            <button id="btnBadges">ROZETLER</button>
+            <button id="btnInfo">BİLGİ</button>
+            <button id="btnSoundMenu">SES</button>
+            <button id="btnFullscreen">TAM EKRAN</button>
+          </div>
+        </div>
+
+        <div class="menu-foot">
+          <div class="rec"><span>AŞAMA</span><b id="menuBestStage">0</b></div>
+          <div class="rec"><span>SONSUZ</span><b id="menuBestEndless">0</b></div>
+          <div class="rec"><span>GÜNLÜK</span><b id="menuBestDaily">0</b></div>
+          <div class="hintline">Sürükle: şerit · Basılı tut: çerçeve · ↑: zıpla · G: gölge · P: duraklat · R: yeniden</div>
+        </div>
+      </div>
+
+      <!-- ================= SHOP ================= -->
+      <div id="shop" class="screen modal hidden">
+        <div class="panel wide">
+          <div class="panel-head">
+            <h2>MAĞAZA</h2>
+            <div class="coin-chip">◆ <span id="shopCoins">0</span></div>
+            <button class="x" id="btnShopClose">✕</button>
+          </div>
+          <p class="note">Sadece görünüm, iz ve atmosfer. Hız, zıplama ve can asla satılmaz.</p>
+          <h3>Temalar</h3>
+          <div class="grid" id="themesGrid"></div>
+          <h3>İz Efektleri</h3>
+          <div class="grid" id="trailsGrid"></div>
+        </div>
+      </div>
+
+      <!-- ================= BADGES ================= -->
+      <div id="badges" class="screen modal hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>ROZETLER</h2>
+            <button class="x" id="btnBadgesClose">✕</button>
+          </div>
+          <div class="badge-list" id="badgeList"></div>
+        </div>
+      </div>
+
+      <!-- ================= INFO ================= -->
+      <div id="info" class="screen modal hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>BİLGİ</h2>
+            <button class="x" id="btnInfoClose">✕</button>
+          </div>
+          <div class="info-body">
+            <div class="info-row"><b>Doğru okuma</b><span>Kâğıt şeridin üstünden geç: <em>+100</em>. Sarsılmadan gölgede kal: <em>+80</em>. Yan yolu kullan: <em>+90</em>. Her okuma çarpanı büyütür.</span></div>
+            <div class="info-row"><b>Kâğıt Duvar</b><span>Duvar gibi görünür. Işıklı, çatlak şerit kâğıt gibidir. Oradan geç.</span></div>
+            <div class="info-row"><b>Gölge Tehdit</b><span>Kırmızı silüet zararsızdır. Şeridinde kal, panikleme. Yanındaki gerçek blok ölümcüldür.</span></div>
+            <div class="info-row"><b>Çerçeve (Lens)</b><span>Fare/dokunmatik ile basılı tut ya da Boşluk/Shift/F. Tüm gerçek sınırlar çizilir, gölgeler şeffaflaşır. Dikkat barını tüketir.</span></div>
+            <div class="info-row"><b>Çerçeve Modu</b><span>Rastgele gelir. 2,5 sn önce amber uyarı verir. Açıkken her şey zaten okunur.</span></div>
+            <div class="info-row"><b>Gölge Görünümü</b><span>150P ile sıradaki engel kalıcı olarak işaretlenir. Mod açıkken alırsan mod +5 sn uzar.</span></div>
+            <div class="info-row"><b>Akış</b><span>3 netlik serisi: çift zıplama açılır. Seri bozulunca kapanır.</span></div>
+            <div class="info-row"><b>Kontroller</b><span>← → / A D şerit · Boşluk Shift F çerçeve · ↑ / W zıpla · G gölge · P / Esc duraklat · R yeniden başlat</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PAUSE ================= -->
+      <div id="pause" class="screen modal hidden">
+        <div class="panel">
+          <div class="panel-head"><h2>DURAKLATILDI</h2></div>
+          <p class="note">Sekme arka plana geçince oyun kendi kendine durur.</p>
+          <div class="stack">
+            <button id="btnResume" class="big"><b>DEVAM</b><span>P / Esc</span></button>
+            <button id="btnRestartPause" class="big"><b>YENİDEN</b><span>R</span></button>
+            <button id="btnQuitPause" class="big"><b>MENÜ</b><span>koşuyu bitir</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= RESULTS ================= -->
+      <div id="results" class="screen modal hidden">
+        <div class="panel wide result-panel">
+          <div class="panel-head">
+            <h2 id="resTitle">KOŞU BİTTİ</h2>
+            <div class="coin-chip">◆ <span id="resCoins">0</span></div>
+          </div>
+          <div class="result-grid">
+            <div class="result-left">
+              <div class="big-score"><span id="resScore">0</span><small>PUAN</small></div>
+              <div id="resStats" class="res-stats"></div>
+              <div id="resBadges" class="res-badges"></div>
+              <div class="result-actions">
+                <button id="btnAgain" class="big accent"><b>TEKRAR</b><span>R</span></button>
+                <button id="btnMenu" class="big"><b>MENÜ</b><span>ana ekran</span></button>
+              </div>
+              <div class="card-actions">
+                <button id="btnCopy">KOPYALA</button>
+                <button id="btnDownload">PNG İNDİR</button>
+              </div>
+            </div>
+            <div class="result-right">
+              <canvas id="cardCanvas" width="1080" height="1350"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toasts" aria-live="polite"></div>
+      <div id="warn" aria-live="assertive"></div>
+      <div id="boot">YÜKLENİYOR…</div>
+    </div>
+    <noscript>Bu oyun JavaScript ister.</noscript>
+  </body>
+</html>
