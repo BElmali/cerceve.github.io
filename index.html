@@ -6,13 +6,15 @@
     <meta name="theme-color" content="#070d16" />
     <meta name="description" content="ÇERÇEVE: Tek Parmak Algı Koşusu — duvarın bir şeridi kâğıt gibi kırılır, kırmızı gölgeler zararsızdır. Tek parmakla oynanan hibrit-casual koşu." />
     <title>ÇERÇEVE — Tek Parmak Algı Koşusu</title>
-    <script type="module" crossorigin src="./assets/index-DNidBSKu.js"></script>
+    <script type="module" crossorigin src="./assets/index-DTix8I4D.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/phaser-DXXWZowi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-4xihPlCJ.css">
+    <link rel="modulepreload" crossorigin href="./assets/three-BpQR6aLu.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DEKEVkU2.css">
   </head>
   <body>
     <div id="app">
       <div id="game" aria-hidden="true"></div>
+      <canvas id="hero3d" aria-hidden="true"></canvas>
       <div id="lensFx" aria-hidden="true">
         <div class="lens-scan"></div>
         <div class="lens-grid"></div>
@@ -117,6 +119,23 @@
             <button class="x" id="btnShopClose">✕</button>
           </div>
           <p class="note">Sadece görünüm, iz ve atmosfer. Hız, zıplama ve can asla satılmaz.</p>
+          <h3>Karakterler</h3>
+          <div class="hero-create">
+            <div class="hero-preview">
+              <canvas id="heroPreview" aria-label="Karakter önizleme"></canvas>
+              <span id="heroPreviewName">Kâğıtçı</span>
+            </div>
+            <div class="hero-form">
+              <div class="hform-title">KENDİ KARAKTERİNİ YARAT</div>
+              <label class="hfield"><span>AD</span><input id="heroName" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Karakter adı" /></label>
+              <div class="hrow"><span>YAPI</span><div class="chips" id="heroBuild"></div></div>
+              <div class="hrow"><span>KIYAFET</span><div class="chips" id="heroBody"></div></div>
+              <div class="hrow"><span>VURGU</span><div class="chips" id="heroAccent"></div></div>
+              <div class="hrow"><span>TEN</span><div class="chips" id="heroSkin"></div></div>
+              <button id="btnHeroSave" class="primary">YARAT VE SEÇ</button>
+            </div>
+          </div>
+          <div class="grid" id="heroesGrid"></div>
           <h3>Temalar</h3>
           <div class="grid" id="themesGrid"></div>
           <h3>İz Efektleri</h3>
@@ -150,6 +169,7 @@
             <div class="info-row"><b>Çerçeve Modu</b><span>Rastgele gelir. 2,5 sn önce amber uyarı verir. Açıkken her şey zaten okunur.</span></div>
             <div class="info-row"><b>Gölge Görünümü</b><span>150P ile sıradaki engel kalıcı olarak işaretlenir. Mod açıkken alırsan mod +5 sn uzar.</span></div>
             <div class="info-row"><b>Akış</b><span>3 netlik serisi: çift zıplama açılır. Seri bozulunca kapanır.</span></div>
+            <div class="info-row"><b>Karakter</b><span>Mağazadan bir karakter seç ya da kendi karakterini yarat: ad, yapı ve renkler. Sadece görünüm değişir.</span></div>
             <div class="info-row"><b>Kontroller</b><span>← → / A D şerit · Boşluk Shift F çerçeve · ↑ / W zıpla · G gölge · P / Esc duraklat · R yeniden başlat</span></div>
           </div>
         </div>
